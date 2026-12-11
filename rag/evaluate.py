@@ -7,6 +7,12 @@ from .metrics import hit_at_k, is_relevant, precision_at_k, reciprocal_rank
 K = 5
 
 golden = json.loads(Path("eval/golden_set.json").read_text(encoding="utf-8"))
+PAGE_OFFSET = 23  # physical PDF page = printed textbook page + 23
+
+for q in golden:
+    for r in q["relevant"]:
+        if "printed_pages" in r:
+            r["pages"] = [p + PAGE_OFFSET for p in r["printed_pages"]]
 db = get_db()
 
 hits, mrrs, precs = [], [], []

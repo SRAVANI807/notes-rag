@@ -1,48 +1,235 @@
-
 [
   {
     "question": "Issues in Designing a MAC Protocol for Ad Hoc Wireless Networks?",
-    "relevant": [{"source": "notes.pdf", "pages": [227,228,229]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          250,
+          251,
+          252
+        ]
+      }
+    ]
   },
   {
     "question": "Routing Protocols for Ad HOc Wireless networks.",
-    "relevant": [{"source": "notes.pdf", "pages": [299,300,304,307]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          322,
+          323,
+          327,
+          330
+        ]
+      }
+    ]
   },
   {
     "question": "Issues in Designing a Multicast Routing Protocol?",
-    "relevant": [{"source": "notes.pdf", "pages": [366,367,368]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          389,
+          390,
+          391
+        ]
+      }
+    ]
   },
   {
     "question": "What are the Mesh based Multicast Routing Protocols ?",
-    "relevant": [{"source": "notes.pdf", "pages": [413,414,417]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          436,
+          437,
+          440
+        ]
+      }
+    ]
   },
   {
     "question": "Explain classification of Qos solutions?",
-    "relevant": [{"source": "notes.pdf", "pages": [510,512]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          533,
+          535
+        ]
+      }
+    ]
   },
   {
     "question": "Explain the working of Destination-Sequenced Distance Vector (DSDV) routing protocol.",
-    "relevant": [{"source": "notes.pdf", "pages": [308]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          331
+        ]
+      }
+    ]
   },
   {
     "question": "How does the Wireless Routing Protocol (WRP) maintain routing information?",
-    "relevant": [{"source": "notes.pdf", "pages": [311]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          334
+        ]
+      }
+    ]
   },
   {
     "question": "Explain the Clusterhead Gateway Switch Routing (CGSR) protocol.",
-    "relevant": [{"source": "notes.pdf", "pages": [314]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          337
+        ]
+      }
+    ]
   },
   {
     "question": "How does Optimized Link State Routing (OLSR) reduce routing overhead?",
-    "relevant": [{"source": "notes.pdf", "pages": [349,350]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          372,
+          373
+        ]
+      }
+    ]
   },
   {
     "question": "Explain the working of Dynamic Source Routing (DSR) protocol.",
-    "relevant": [{"source": "notes.pdf", "pages": [317]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          340
+        ]
+      }
+    ]
   },
   {
     "question": "How does Ad Hoc On-Demand Distance Vector (AODV) discover a route?",
-    "relevant": [{"source": "notes.pdf", "pages": [320]}]
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "pages": [
+          343
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain about operation of UWB Systems?",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          773,
+          775
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Short-range Infrared Commubication.",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          800
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Issues in using Variable Power in IEEE 802.11?",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          750
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about DWILL Routing protocol?",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          733
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Indoor Localization?",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          668
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Coverage and Exposure.",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          671,
+          673
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about real time communication?",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          686
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Transport layer issues.",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          683
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Explain me about Mobility of Nodes",
+    "relevant": [
+      {
+        "source": "notes.pdf",
+        "printed_pages": [
+          230
+        ]
+      }
+    ]
   }
-  
 ]
