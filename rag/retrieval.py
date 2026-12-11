@@ -1,6 +1,7 @@
 ﻿import re
 
 from rank_bm25 import BM25Okapi
+from sentence_transformers import CrossEncoder
 
 from .ingest import get_db
 
@@ -27,6 +28,7 @@ class Retriever:
         self.metas = data["metadatas"]
         self.pos = {doc_id: n for n, doc_id in enumerate(self.ids)}
         self.bm25 = BM25Okapi([tokenize(t) for t in self.texts]) if self.texts else None
+        self._reranker = None
 
     def _result(self, doc_id):
         n = self.pos[doc_id]
@@ -46,6 +48,13 @@ class Retriever:
         top = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
         return [self.ids[i] for i in top if scores[i] > 0]
 
+    def _rerank_ids(self, query, ids, k):
+        if self._reranker is None:
+            self._reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+        scores = self._reranker.predict([(query, self.texts[self.pos[i]]) for i in ids])
+        order = sorted(range(len(ids)), key=lambda n: scores[n], reverse=True)
+        return [ids[n] for n in order[:k]]
+
     def search(self, query, mode="hybrid", k=5, candidates=20):
         if mode == "vector":
             ids = self._vector_ids(query, k)
@@ -54,6 +63,10 @@ class Retriever:
         elif mode == "hybrid":
             ids = rrf([self._vector_ids(query, candidates),
                        self._bm25_ids(query, candidates)])[:k]
+        elif mode == "hybrid_rerank":
+            fused = rrf([self._vector_ids(query, candidates),
+                         self._bm25_ids(query, candidates)])[:candidates]
+            ids = self._rerank_ids(query, fused, k)
         else:
-            raise ValueError("mode must be vector, bm25 or hybrid")
+            raise ValueError("mode must be vector, bm25, hybrid or hybrid_rerank")
         return [self._result(i) for i in ids]

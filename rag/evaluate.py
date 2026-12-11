@@ -1,4 +1,4 @@
-import json
+﻿import json
 import sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from .retrieval import Retriever
 
 K = 5
 PAGE_OFFSET = 23  # physical PDF page = printed textbook page + 23
-MODES = ["vector", "bm25", "hybrid"]
+MODES = ["vector", "bm25", "hybrid", "hybrid_rerank"]
 
 golden = json.loads(Path("eval/golden_set.json").read_text(encoding="utf-8"))
 for q in golden:

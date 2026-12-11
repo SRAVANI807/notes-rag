@@ -7,3 +7,9 @@ Vector, 1500/300	1903	0.75	0.66	0.26
 | Vector, 500/100 | 0.85 | 0.69 | 0.31 |
 | BM25 | 0.90 | 0.65 | 0.28 |
 | Hybrid (vector + BM25, RRF) | 0.90 | 0.80 | 0.32 |
+
+Mode	Hit@5	MRR@5	Precision@5
+vector	0.85	0.69	0.31
+bm25	0.90	0.65	0.28
+hybrid	0.90	0.80	0.32
+hybrid_rerank	0.90	0.83	0.40
