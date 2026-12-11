@@ -14,7 +14,10 @@ for q in golden:
         if "printed_pages" in r:
             r["pages"] = [p + PAGE_OFFSET for p in r["printed_pages"]]
 db = get_db()
-
+n_chunks = len(db.get()["ids"])
+print("Chunks in index:", n_chunks)
+if n_chunks == 0:
+    raise SystemExit("Index is empty. Run: python -m rag.ingest")
 hits, mrrs, precs = [], [], []
 
 for q in golden:

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -7,8 +8,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 DATA_DIR = Path("data")
 DB_DIR = "chroma_db"
-CHUNK_SIZE = 1000
-CHUNK_OVERLAP = 200
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 500))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 100))
 
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2",
@@ -39,7 +40,6 @@ def load_chunks(pdf_path: Path):
         c.metadata["chunk_id"] = f"{pdf_path.name}::{i}"
     return chunks
 
-
 if __name__ == "__main__":
     all_chunks = []
     for pdf in sorted(DATA_DIR.glob("*.pdf")):
@@ -48,7 +48,10 @@ if __name__ == "__main__":
         all_chunks += chunks
 
     db = get_db()
-    db.delete_collection()  # temporary: full rebuild each run (we fix this in Step 8)
+    db.delete_collection()
     db = get_db()
-    db.add_documents(all_chunks, ids=[c.metadata["chunk_id"] for c in all_chunks])
+
+    ids = [c.metadata["chunk_id"] for c in all_chunks]
+    for i in range(0, len(all_chunks), 1000):
+        db.add_documents(all_chunks[i:i + 1000], ids=ids[i:i + 1000])
     print("Total stored:", len(db.get()["ids"]))
