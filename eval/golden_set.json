@@ -1,0 +1,48 @@
+
+[
+  {
+    "question": "Issues in Designing a MAC Protocol for Ad Hoc Wireless Networks?",
+    "relevant": [{"source": "notes.pdf", "pages": [227,228,229]}]
+  },
+  {
+    "question": "Routing Protocols for Ad HOc Wireless networks.",
+    "relevant": [{"source": "notes.pdf", "pages": [299,300,304,307]}]
+  },
+  {
+    "question": "Issues in Designing a Multicast Routing Protocol?",
+    "relevant": [{"source": "notes.pdf", "pages": [366,367,368]}]
+  },
+  {
+    "question": "What are the Mesh based Multicast Routing Protocols ?",
+    "relevant": [{"source": "notes.pdf", "pages": [413,414,417]}]
+  },
+  {
+    "question": "Explain classification of Qos solutions?",
+    "relevant": [{"source": "notes.pdf", "pages": [510,512]}]
+  },
+  {
+    "question": "Explain the working of Destination-Sequenced Distance Vector (DSDV) routing protocol.",
+    "relevant": [{"source": "notes.pdf", "pages": [308]}]
+  },
+  {
+    "question": "How does the Wireless Routing Protocol (WRP) maintain routing information?",
+    "relevant": [{"source": "notes.pdf", "pages": [311]}]
+  },
+  {
+    "question": "Explain the Clusterhead Gateway Switch Routing (CGSR) protocol.",
+    "relevant": [{"source": "notes.pdf", "pages": [314]}]
+  },
+  {
+    "question": "How does Optimized Link State Routing (OLSR) reduce routing overhead?",
+    "relevant": [{"source": "notes.pdf", "pages": [349,350]}]
+  },
+  {
+    "question": "Explain the working of Dynamic Source Routing (DSR) protocol.",
+    "relevant": [{"source": "notes.pdf", "pages": [317]}]
+  },
+  {
+    "question": "How does Ad Hoc On-Demand Distance Vector (AODV) discover a route?",
+    "relevant": [{"source": "notes.pdf", "pages": [320]}]
+  }
+  
+]
