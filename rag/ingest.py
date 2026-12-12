@@ -1,11 +1,12 @@
-﻿import argparse
+import argparse
 import hashlib
 import os
 import time
 from pathlib import Path
 
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_core.documents import Document
+from pypdf import PdfReader
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -38,13 +39,14 @@ def sha256_file(path):
 
 
 def load_chunks(pdf_path, file_hash):
-    pages = PyPDFLoader(str(pdf_path)).load()
-    for p in pages:
-        p.metadata = {
-            "source": pdf_path.name,
-            "page": p.metadata["page"] + 1,
-            "file_hash": file_hash,
-        }
+    reader = PdfReader(str(pdf_path))
+    pages = [
+        Document(
+            page_content=page.extract_text() or "",
+            metadata={"source": pdf_path.name, "page": i + 1, "file_hash": file_hash},
+        )
+        for i, page in enumerate(reader.pages)
+    ]
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
     )
