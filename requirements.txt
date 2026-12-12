@@ -1,0 +1,14 @@
+﻿langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-chroma
+chromadb
+sentence-transformers
+pypdf
+fonttools
+rank-bm25
+openai
+python-dotenv
+streamlit
+numpy
+pytest
