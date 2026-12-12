@@ -4,3 +4,6 @@ chroma_db/
 .env
 data/*
 !data/.gitkeep
+
+out.txt
+err.txt
