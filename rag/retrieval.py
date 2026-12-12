@@ -1,5 +1,7 @@
-﻿import re
+﻿
+import re
 
+import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 
@@ -48,12 +50,18 @@ class Retriever:
         top = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
         return [self.ids[i] for i in top if scores[i] > 0]
 
-    def _rerank_ids(self, query, ids, k):
+    def _rerank(self, query, ids, k):
+        """Returns [(id, score)] best first. Score is 0..1 (higher = more relevant)."""
         if self._reranker is None:
             self._reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
-        scores = self._reranker.predict([(query, self.texts[self.pos[i]]) for i in ids])
-        order = sorted(range(len(ids)), key=lambda n: scores[n], reverse=True)
-        return [ids[n] for n in order[:k]]
+        raw = np.asarray(
+            self._reranker.predict([(query, self.texts[self.pos[i]]) for i in ids]),
+            dtype=float,
+        )
+        if raw.min() < 0 or raw.max() > 1:  # raw logits -> 0..1
+            raw = 1.0 / (1.0 + np.exp(-raw))
+        order = np.argsort(raw)[::-1][:k]
+        return [(ids[n], float(raw[n])) for n in order]
 
     def search(self, query, mode="hybrid", k=5, candidates=20):
         if mode == "vector":
@@ -66,7 +74,7 @@ class Retriever:
         elif mode == "hybrid_rerank":
             fused = rrf([self._vector_ids(query, candidates),
                          self._bm25_ids(query, candidates)])[:candidates]
-            ids = self._rerank_ids(query, fused, k)
+            return [dict(self._result(i), score=s) for i, s in self._rerank(query, fused, k)]
         else:
             raise ValueError("mode must be vector, bm25, hybrid or hybrid_rerank")
         return [self._result(i) for i in ids]

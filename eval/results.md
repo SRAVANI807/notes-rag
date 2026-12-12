@@ -13,3 +13,11 @@ vector	0.85	0.69	0.31
 bm25	0.90	0.65	0.28
 hybrid	0.90	0.80	0.32
 hybrid_rerank	0.90	0.83	0.40
+
+Chunks in index: 5232
+| Mode | Hit@5 | MRR@5 | Precision@5 |
+|---|---|---|---|
+| vector | 0.85 | 0.69 | 0.31 |
+| bm25 | 0.90 | 0.65 | 0.28 |
+| hybrid | 0.90 | 0.80 | 0.32 |
+| hybrid_rerank | 0.90 | 0.83 | 0.40 |
